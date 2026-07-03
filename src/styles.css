@@ -1,0 +1,160 @@
+@import 'tailwindcss';
+
+/* ─── Токены бренда ЭкоФека ──────────────────────────── */
+@theme {
+  --color-paper: #faf6ee;
+  --color-parchment: #f1e8d7;
+  --color-kraft: #d9b98c;
+  --color-kraft-deep: #b8935f;
+  --color-moss: #2f7a3d;
+  --color-moss-deep: #245c2f;
+  --color-leaf: #8fbf6b;
+  --color-water: #7fc4d8;
+  --color-water-deep: #5fa8c4;
+  --color-water-pale: #d9eef5;
+  --color-ink: #3b2e23;
+  --color-ink-soft: #6b5a49;
+  --color-cream: #fffdf9;
+
+  --font-display: 'Unbounded', system-ui, sans-serif;
+  --font-body: 'Rubik', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-paper font-body text-[17px] leading-relaxed text-ink;
+  }
+
+  /* Якоря не прячутся под sticky-шапкой */
+  [id] {
+    scroll-margin-top: 88px;
+  }
+
+  :focus-visible {
+    @apply rounded outline-2 outline-offset-2 outline-moss;
+  }
+
+  /* Бумажное зерно поверх всей страницы */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto max-w-6xl px-6;
+  }
+
+  .eyebrow {
+    @apply mb-3 inline-block text-[13px] font-semibold tracking-[0.12em] uppercase text-moss;
+  }
+
+  .section-title {
+    @apply mb-4 font-display text-[clamp(26px,4vw,38px)] leading-[1.15] font-bold;
+  }
+
+  .section-lead {
+    @apply mb-12 max-w-[620px] text-ink-soft;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-moss px-7 py-3.5 font-semibold text-cream transition-colors hover:bg-moss-deep;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-moss px-7 py-3.5 font-semibold text-moss transition-colors hover:bg-moss/10;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium;
+  }
+
+  .field-input {
+    @apply w-full rounded-xl border-[1.5px] border-ink/20 bg-paper px-3.5 py-3 font-body text-base text-ink transition-shadow focus-visible:border-moss focus-visible:outline-moss/40;
+  }
+
+  /* Блик, пробегающий по кнопке на hover */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%);
+    transform: translateX(-130%);
+    transition: transform 0.6s ease;
+  }
+
+  .btn-shine:hover::after {
+    transform: translateX(130%);
+  }
+
+  /* Ссылка навигации с растущим подчёркиванием */
+  .nav-link {
+    position: relative;
+    transition: color 0.15s ease;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-moss);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--color-moss);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Информационный чип возле пакета */
+  .hero-chip {
+    @apply absolute flex items-center gap-2 rounded-full border border-ink/10 bg-cream/95 px-4 py-2 text-[13px] font-semibold text-ink shadow-[0_8px_24px_rgba(59,46,35,0.12)];
+  }
+}
+
+/* ─── Бегущая крафт-лента ────────────────────────────── */
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
