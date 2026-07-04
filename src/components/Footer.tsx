@@ -58,14 +58,25 @@ export function Footer() {
       {/* Карточка поддержки */}
       <div className="wrap mt-10">
         <div className="flex items-center gap-5 rounded-2xl border border-paper/15 bg-paper/5 p-5 max-sm:flex-col max-sm:items-start">
-          <img
-            src="/fsi.png"
-            alt="Фонд содействия инновациям"
-            className="h-14 w-auto shrink-0"
-            width={160}
-            height={56}
-            loading="lazy"
-          />
+          <div className="flex shrink-0 items-center gap-5 max-sm:gap-4">
+            <img
+              src="/fsi.png"
+              alt="Фонд содействия инновациям"
+              className="h-14 w-auto"
+              width={160}
+              height={56}
+              loading="lazy"
+            />
+            <span className="h-10 w-px bg-paper/20" aria-hidden="true" />
+            <img
+              src="/putp.svg"
+              alt="Платформа университетского технологического предпринимательства"
+              className="h-18 w-auto"
+              width={93}
+              height={72}
+              loading="lazy"
+            />
+          </div>
           <p className="text-[13px] leading-relaxed text-paper/60">
             Проект создан при поддержке Федерального государственного бюджетного учреждения «Фонд
             содействия развитию малых форм предприятий в научно-технической сфере» в рамках
